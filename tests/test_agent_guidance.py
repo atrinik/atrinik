@@ -1014,7 +1014,8 @@ class AgentGuidanceTests(unittest.TestCase):
         title_workflow = (ROOT / ".github/workflows/pr-title.yml").read_text(
             encoding="utf-8"
         )
-        self.assertIn("pull_request_target:", title_workflow)
+        self.assertIn("\n  pull_request:\n", title_workflow)
+        self.assertNotIn("\n  pull_request_target:", title_workflow)
         self.assertIn(
             "types: [opened, edited, synchronize, reopened]", title_workflow
         )
