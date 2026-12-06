@@ -1,18 +1,54 @@
 version: 2
+
+# One Dependabot pull request per month for the whole repository.
+#
+# The multi-ecosystem group puts the GitHub Actions and pip updates in a single
+# pull request on the 1st of each month at 06:00 America/Chicago, the time
+# chosen for every atrinik and seraphinastudios repository, so they can be
+# reviewed and merged as one batch. Separate pull requests per ecosystem and
+# group had to be updated and re-tested one after another, because main
+# requires an up-to-date branch.
+#
+# Every update type, majors included, rides in that pull request: a group in a
+# multi-ecosystem job opens no separate pull requests for what it leaves out,
+# so excluding majors would drop them. The cooldown waits a week before
+# proposing a new release, and a month for pip majors (pip requirements written
+# as ranges have no current version, so every release of them, majors included,
+# waits a week). If one update breaks CI and holds the rest back, push the fix
+# to the Dependabot branch, or skip that update with an `ignore` rule here:
+# merging this file starts a new run right away. A `@dependabot ignore ...`
+# comment would close the pull request until the next monthly run. Closing the
+# pull request skips nothing: Dependabot proposes the same updates again in the
+# next run.
+#
+# Security updates do not wait for this schedule: Dependabot opens them as soon
+# as an advisory is published. The assignee is set on each entry so security
+# pull requests get it too.
+multi-ecosystem-groups:
+  monthly:
+    schedule:
+      interval: monthly
+      time: "06:00"
+      timezone: America/Chicago
+    commit-message:
+      prefix: build(deps)
+
 updates:
   - package-ecosystem: github-actions
     directory: /
-    schedule:
-      interval: weekly
-    groups:
-      github-actions:
-        patterns:
-          - "*"
+    patterns: ["*"]
+    multi-ecosystem-group: monthly
+    # semver-major-days is not supported for github-actions.
+    cooldown:
+      default-days: 7
     assignees:
       - zoeyrose
   - package-ecosystem: pip
     directory: /
-    schedule:
-      interval: weekly
+    patterns: ["*"]
+    multi-ecosystem-group: monthly
+    cooldown:
+      default-days: 7
+      semver-major-days: 30
     assignees:
       - zoeyrose

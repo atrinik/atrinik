@@ -663,7 +663,8 @@ Actions and container images use immutable commits or
 digests with human-readable update hints. Workflows own the exact Action
 commits: the audit requires full-commit pins but does not repeat them in the
 catalog, so Dependabot Action updates need no catalog edit. Every active repository enables
-weekly Dependabot updates for its supported ecosystems. Git submodules are not
+Dependabot updates for its supported ecosystems; each repository's
+`.github/dependabot.yml` sets the schedule. Git submodules are not
 a supported dependency path. The shared `deploy-control` checkout owns its
 Worker/agent package lock, action pins, runner contract, and release/deployment
 inputs; the wrapper records those boundaries without copying its implementation,

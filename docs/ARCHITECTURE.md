@@ -289,8 +289,8 @@ specific roots but never relax that completeness invariant. An unavailable
 member is reported as an incomplete diagnostic; it does not block delivery
 or produce a misleading complete audit.
 The audit requires immutable remote Actions and container images, updater
-hints, an owned catalog entry for every dependency input, weekly GitHub Actions
-update configuration, and no submodules. It discovers npm, Cargo, Go, Buf,
+hints, an owned catalog entry for every dependency input, a Dependabot GitHub
+Actions update configuration, and no submodules. It discovers npm, Cargo, Go, Buf,
 Rust-toolchain, and repository dependency-policy manifests. Workflow runner
 expressions are admitted only when a literal static matrix enumerates every
 value, and an `npx` invocation is owned only when the same workflow first pins
