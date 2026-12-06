@@ -17,7 +17,9 @@ version: 2
 # waits a week). If one update breaks CI and holds the rest back, push the fix
 # to the Dependabot branch, or skip that update with an `ignore` rule here:
 # merging this file starts a new run right away. A `@dependabot ignore ...`
-# comment would close the pull request until the next monthly run.
+# comment would close the pull request until the next monthly run. Closing the
+# pull request skips nothing: Dependabot proposes the same updates again in the
+# next run.
 #
 # Security updates do not wait for this schedule: Dependabot opens them as soon
 # as an advisory is published. The assignee is set on each entry so security
