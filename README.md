@@ -48,7 +48,7 @@ original helper, lease and recovery contracts.
 - The GitHub CLI (`gh`) authenticated for GitHub operations
 - CMake, Ninja, and the dependencies required by the selected component when
   building the classic native stack
-- Node.js 20 or newer when building `metaserver-worker`
+- Node.js 26.15.0 when building `metaserver-worker`
 
 ### Native Windows wrapper support
 

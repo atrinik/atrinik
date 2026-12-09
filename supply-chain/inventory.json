@@ -4853,7 +4853,7 @@
         "website"
       ],
       "required": true,
-      "version": "wrapper release 22; Classic release 24; Worker, playtester, and replacement releases 24.18.1",
+      "version": "26.15.0 in every setup-node workflow; Worker, website, and deploy-control engines track it",
       "version_source": "Worker/website/deploy-control package engines and exact release workflow lines",
       "license": "MIT",
       "source_url": "https://nodejs.org/",
@@ -4874,52 +4874,52 @@
         {
           "repository": "atrinik",
           "path": ".github/workflows/release.yml",
-          "contains": "node-version: 22"
+          "contains": "node-version: 26.15.0"
         },
         {
           "repository": "classic",
           "path": ".github/workflows/release.yml",
-          "contains": "node-version: \"24\""
+          "contains": "node-version: 26.15.0"
         },
         {
           "repository": "client",
           "path": ".github/workflows/release.yml",
-          "contains": "node-version: 24.18.1"
+          "contains": "node-version: 26.15.0"
         },
         {
           "repository": "content",
           "path": ".github/workflows/release.yml",
-          "contains": "node-version: 24.18.1"
+          "contains": "node-version: 26.15.0"
         },
         {
           "repository": "content-toolkit",
           "path": ".github/workflows/release.yml",
-          "contains": "node-version: 24.18.1"
+          "contains": "node-version: 26.15.0"
         },
         {
           "repository": "deploy-control",
           "path": "package.json",
-          "contains": "\"node\": \"24.18.1\""
+          "contains": "\"node\": \"26.15.0\""
         },
         {
           "repository": "devcontainer",
           "path": ".github/workflows/release.yml",
-          "contains": "node-version: 24.18.1"
+          "contains": "node-version: 26.15.0"
         },
         {
           "repository": "editor",
           "path": ".github/workflows/release.yml",
-          "contains": "node-version: 24.18.1"
+          "contains": "node-version: 26.15.0"
         },
         {
           "repository": "metaserver-worker",
           "path": "package.json",
-          "contains": "\"node\": \"24.18.1\""
+          "contains": "\"node\": \"26.15.0\""
         },
         {
           "repository": "playtester",
           "path": ".github/workflows/release.yml",
-          "contains": "node-version: 24.18.1"
+          "contains": "node-version: 26.15.0"
         },
         {
           "repository": "playtester",
@@ -4929,37 +4929,37 @@
         {
           "repository": "protocol",
           "path": ".github/workflows/release.yml",
-          "contains": "node-version: 24.18.1"
+          "contains": "node-version: 26.15.0"
         },
         {
           "repository": "renderer",
           "path": ".github/workflows/release.yml",
-          "contains": "node-version: 24.18.1"
+          "contains": "node-version: 26.15.0"
         },
         {
           "repository": "resources",
           "path": ".github/workflows/release.yml",
-          "contains": "node-version: 24.18.1"
+          "contains": "node-version: 26.15.0"
         },
         {
           "repository": "server",
           "path": ".github/workflows/release.yml",
-          "contains": "node-version: 24.18.1"
+          "contains": "node-version: 26.15.0"
         },
         {
           "repository": "sound",
           "path": ".github/workflows/release.yml",
-          "contains": "node-version: 24.18.1"
+          "contains": "node-version: 26.15.0"
         },
         {
           "repository": "tools",
           "path": ".github/workflows/release.yml",
-          "contains": "node-version: 24.18.1"
+          "contains": "node-version: 26.15.0"
         },
         {
           "repository": "website",
           "path": "package.json",
-          "contains": "\"node\": \">=24.18.1 <25\""
+          "contains": "\"node\": \">=26.15.0 <27\""
         }
       ]
     },
