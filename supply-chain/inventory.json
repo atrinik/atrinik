@@ -4853,7 +4853,7 @@
         "website"
       ],
       "required": true,
-      "version": "26.15.0 in every setup-node workflow; Worker, website, and deploy-control engines track it",
+      "version": "26.15.0 in setup-node workflows (devcontainer release 24.18.1 until it moves); Worker, website, and deploy-control engines track it",
       "version_source": "Worker/website/deploy-control package engines and exact release workflow lines",
       "license": "MIT",
       "source_url": "https://nodejs.org/",
@@ -4904,7 +4904,7 @@
         {
           "repository": "devcontainer",
           "path": ".github/workflows/release.yml",
-          "contains": "node-version: 26.15.0"
+          "contains": "node-version: 24.18.1"
         },
         {
           "repository": "editor",
