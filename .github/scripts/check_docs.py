@@ -23,9 +23,10 @@ def tracked():
     return [p for p in out.decode().split("\0") if p]
 
 
-def prose(text):
-    """The text outside fenced code blocks and inline code spans. A fence
-    closes only with the same character, at least as long as it opened."""
+def prose(text, strip_spans=True):
+    """The text outside fenced code blocks, and (by default) without inline
+    code spans. A fence closes only with the same character, at least as long
+    as it opened."""
     lines, fence = [], None
     for line in text.splitlines():
         match = FENCE.match(line)
@@ -37,14 +38,15 @@ def prose(text):
                     and not line.strip()[len(match.group(1)):].strip():
                 fence = None
             continue
-        lines.append(CODE_SPAN.sub("", line))
+        lines.append(CODE_SPAN.sub("", line) if strip_spans else line)
     return "\n".join(lines)
 
 
 def anchors(text):
     """GitHub's heading anchors, with -1, -2 ... for repeated headings."""
     seen, slugs = {}, set()
-    for line in prose(text).splitlines():
+    # GitHub keeps a code span's text in the anchor and drops the backticks.
+    for line in prose(text, strip_spans=False).splitlines():
         match = re.match(r"^\s{0,3}#{1,6}\s+(.*?)\s*#*\s*$", line)
         if not match:
             continue
