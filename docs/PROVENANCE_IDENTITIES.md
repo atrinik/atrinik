@@ -155,9 +155,11 @@ in schema v1 and therefore fails closed.
 The synthetic component-owned records for `atrinik/client` and
 `atrinik/server` pin coordinator commit
 `f2d8eda70776ef42acdaf9150223aaecded103b1`, a verified commit on canonical
-`origin/main`. The copies under `tests/fixtures/` at commit `c766e0a` (no
-longer on `main`; run the command below in that worktree) are test fixtures; each component keeps its own identical reference record and validates
-it without copying the canonical registry, schema, or reviewer roster:
+`origin/main`. The copies under `tests/fixtures/` were removed from `main`
+after commit `c766e0a`; run the command below in a worktree at that commit.
+They are test fixtures; each component keeps its own identical reference
+record and validates it without copying the canonical registry, schema, or
+reviewer roster:
 
 ```sh
 ./atrinik provenance validate \

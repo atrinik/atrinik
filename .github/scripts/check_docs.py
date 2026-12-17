@@ -10,11 +10,12 @@ from pathlib import PurePosixPath
 from posixpath import normpath
 from urllib.parse import unquote
 
-# [text](target) or [text](<target>), with an optional "title".
-INLINE = re.compile(r"\]\(\s*(<[^>]*>|[^)\s]+)(?:\s+\"[^\"]*\")?\s*\)")
-# [label]: target
-REFERENCE = re.compile(r"^\s{0,3}\[[^\]]+\]:\s*(<[^>]*>|\S+)", re.M)
-FENCE = re.compile(r"^\s{0,3}(```|~~~)")
+# [text](target) or [text](<target>), with an optional "title", 'title' or (title).
+INLINE = re.compile(r"\]\(\s*(<[^>]*>|[^)\s]+)(?:\s+(?:\"[^\"]*\"|'[^']*'|\([^)]*\)))?\s*\)")
+# [label]: target, but not a footnote ([^1]: text).
+REFERENCE = re.compile(r"^\s{0,3}\[(?!\^)[^\]]+\]:\s*(<[^>]*>|\S+)", re.M)
+FENCE = re.compile(r"^\s{0,3}(`{3,}|~{3,})")
+CODE_SPAN = re.compile(r"(`+)(?!`).*?(?<!`)\1(?!`)")
 
 
 def tracked():
@@ -23,14 +24,20 @@ def tracked():
 
 
 def prose(text):
-    """The text outside fenced code blocks."""
-    lines, fenced = [], False
+    """The text outside fenced code blocks and inline code spans. A fence
+    closes only with the same character, at least as long as it opened."""
+    lines, fence = [], None
     for line in text.splitlines():
-        if FENCE.match(line):
-            fenced = not fenced
+        match = FENCE.match(line)
+        if fence is None and match:
+            fence = match.group(1)
             continue
-        if not fenced:
-            lines.append(line)
+        if fence is not None:
+            if match and match.group(1)[0] == fence[0] and len(match.group(1)) >= len(fence) \
+                    and not line.strip()[len(match.group(1)):].strip():
+                fence = None
+            continue
+        lines.append(CODE_SPAN.sub("", line))
     return "\n".join(lines)
 
 
@@ -72,7 +79,7 @@ def main():
             if re.match(r"[A-Za-z][A-Za-z0-9+.-]*:", target):
                 continue
             file_part, _, anchor = target.partition("#")
-            file_part = unquote(file_part)
+            file_part = unquote(file_part.partition("?")[0])
             if file_part.startswith("/"):
                 resolved = normpath(file_part.lstrip("/"))
             elif file_part:
