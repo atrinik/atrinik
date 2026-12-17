@@ -12,5 +12,10 @@ Validate the registry and any component references without network access:
 ./atrinik provenance validate --reference PATH
 ```
 
+The `./atrinik` tool is retired; run it from commit
+`c766e0a4f4f3dc03de8c45ad831ea9d381622bdb` of a clone made through
+`https://github.com/atrinik/atrinik.git`, as
+[`docs/PROVENANCE.md`](../../docs/PROVENANCE.md) explains.
+
 Never place real restricted identity evidence, aliases lacking explicit
 publication authorization, encryption/HMAC keys, or private review notes here.
