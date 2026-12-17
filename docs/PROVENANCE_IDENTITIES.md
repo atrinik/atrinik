@@ -137,6 +137,21 @@ only the pinned registry, schema and reviewer roster. It does not fetch, search
 history, or consult a local alias copy. A signed-release mode is not implemented
 in schema v1 and therefore fails closed.
 
+> **Running the validator after December 2026.** The `./atrinik` workspace
+> tool that provides `./atrinik provenance validate` is retired, and this
+> repository was renamed to `atrinik/getting-started`. The registry files
+> stay here on `main`. To validate, clone through the old URL, which GitHub
+> redirects and which the validator requires as `origin`, then run the tool
+> from its last commit:
+>
+> ```sh
+> git clone https://github.com/atrinik/atrinik.git atrinik-provenance
+> cd atrinik-provenance
+> git worktree add ../atrinik-validator c766e0a4f4f3dc03de8c45ad831ea9d381622bdb
+> cd ../atrinik-validator
+> ./atrinik provenance validate --reference PATH
+> ```
+
 The synthetic component-owned records for `atrinik/client` and
 `atrinik/server` pin coordinator commit
 `f2d8eda70776ef42acdaf9150223aaecded103b1`, a verified commit on canonical
