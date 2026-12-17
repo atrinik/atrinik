@@ -2,3 +2,9 @@
 # configuration and this file) need the owner's approval: an organization
 # ruleset requires code-owner review (owner decision, 2026-12-03).
 /.github/ @zoeyrose
+
+# The provenance registry: the retired validator reads reviewer authority and
+# revocation state from main, so changes need the owner's review too.
+/governance/ @zoeyrose
+/docs/PROVENANCE.md @zoeyrose
+/docs/PROVENANCE_IDENTITIES.md @zoeyrose

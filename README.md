@@ -62,7 +62,7 @@ registry. Other repositories link to it, so it stays here.
 Until December 2026 this repository was `atrinik/atrinik`, the `./atrinik`
 multi-repository workspace tool. That tool is retired. Its code, tests and
 documentation are still in the Git history; the last commit with them is
-[`c766e0a`](https://github.com/atrinik/getting-started/tree/c766e0a4f4f3dc03de8c45ad831ea9d381622bdb).
+[`c766e0a`](https://github.com/atrinik/atrinik/tree/c766e0a4f4f3dc03de8c45ad831ea9d381622bdb).
 Its MCP server moved to [atrinik/mcp](https://github.com/atrinik/mcp), and
 its open issues moved to the repositories that own the work.
 
