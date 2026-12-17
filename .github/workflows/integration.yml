@@ -226,8 +226,6 @@ jobs:
         run: python3 -m compileall -q atrinik atrinik_workspace tests
       - name: Validate guidance inventory
         run: python3 -m atrinik_workspace.guidance_inventory --check
-      - name: Validate MCP contract
-        run: python3 -m atrinik_workspace.mcp_contract validate
       - name: Validate component manifest
         run: ./atrinik manifest validate
       - name: Validate provenance registry

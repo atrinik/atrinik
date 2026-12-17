@@ -51,7 +51,6 @@ repository's documented aggregate commands after it passes:
 ```sh
 python3 -m compileall -q atrinik atrinik_workspace tests
 python3 -m atrinik_workspace.guidance_inventory --check
-python3 -m atrinik_workspace.mcp_contract validate
 ./atrinik manifest validate
 ./atrinik provenance preflight
 ./atrinik provenance validate

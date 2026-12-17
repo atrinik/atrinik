@@ -95,7 +95,7 @@ def validate_routes(root: Path, provider: dict) -> None:
     if not setup.is_file():
         raise ValueError("missing skill provider setup guidance")
     for relative in ("AGENTS.md", "README.md", "CONTRIBUTING.md", "docs/SOURCE_DELIVERY.md",
-                     "docs/ARCHITECTURE.md", "docs/MCP_CONTEXT.md", "docs/SKILL_PROVIDER.md"):
+                     "docs/ARCHITECTURE.md", "docs/SKILL_PROVIDER.md"):
         path = root / relative
         for target in re.findall(r"\[[^]]+\]\(([^)]+)\)", path.read_text(encoding="utf-8")):
             if "://" in target or target.startswith("#"):

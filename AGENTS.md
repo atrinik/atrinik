@@ -35,7 +35,7 @@
   `atrinik-guidance-maintenance`.
 - Prefer connected `atrinik` MCP for navigation, guidance and bounded search;
   compare snapshot commits with local Git. Use local tools for writes.
-  Docker MCP: `docs/MCP_CONTEXT.md`; runtime/external opt-in.
+  Server: `atrinik/mcp`; runtime/external opt-in.
 - Selected issues/PRs: `atrinik-issue-delivery`; standalone source goals:
   `docs/SOURCE_DELIVERY.md`. Both stop before merge.
 - Portable export: clean Classic sources, verified released sound, pinned producer;

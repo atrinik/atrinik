@@ -589,51 +589,14 @@ top-level candidate query measured 63 ms cold and 61 ms warm median. The
 protocol is internal to the generated adapters; scripts should be obtained
 through `completion bash|zsh|fish` rather than hand-written against it.
 
-### MCP information-access contract
+### MCP server
 
-[`mcp/contract/v1`](mcp/contract/v1/README.md) defines the common, versioned
-safety and measurement gates for optional Atrinik MCP servers and evaluated
-connectors. It pins exact coordinates, stable failures, pagination, cache
-identity, hard record/byte/time/context limits, six known-answer domains, an
-adversarial corpus, and build/configure/defer/reject decisions. The Linux
-[context server](docs/MCP_CONTEXT.md) exposes six context tools and
-[revision-aware search](docs/MCP_SEARCH.md). A [separate runtime server](docs/MCP_RUNTIME.md)
-requires explicit approvals and exposes no control or logs. Installation and
-activation remain optional; the [pilot guide](docs/MCP_PILOT.md) records the
-remaining adoption evidence. Direct wrapper, repository CLI, `rg`, Git, `gh`,
-and browser workflows remain authoritative.
-
-The supported public-source MCP startup is Docker-only. The initial published
-`linux/amd64` image was built from wrapper commit
-`476cf9dad436ce7b5fb89113c46014fcca3b8f77`; anonymous manifest lookup, pull and
-the seven-tool smoke test have passed for this exact digest:
-
-~~~sh
-codex mcp add atrinik -- docker run --rm -i --read-only --network none \
-  --cap-drop ALL --security-opt no-new-privileges \
-  --pids-limit 128 --memory 256m --cpus 2 \
-  ghcr.io/atrinik/atrinik-mcp@sha256:e1e8880cc80979813e9ef39fcfe4b6568a7cab48124bbf3b0f02f72b327c4618 stdio
-~~~
-
-The image contains an immutable public corpus of the wrapper plus 19 component
-repositories, so this command needs no host mount, checkout, client wrapper or
-runtime network. See the [context server guide](docs/MCP_CONTEXT.md) for local
-use and [remote MCP guide](docs/MCP_HTTP.md) for the HTTPS Docker Compose
-quickstart. Codex supports both STDIO commands and authenticated Streamable HTTP
-URLs as documented in the official [OpenAI MCP guide](https://learn.chatgpt.com/docs/extend/mcp).
-
-Validate or benchmark the contract without installing an MCP SDK:
-
-~~~sh
-python3 -m atrinik_workspace.mcp_contract validate
-python3 -m atrinik_workspace.mcp_contract benchmark \
-  --iterations 30 --output build/mcp/benchmark.json
-~~~
-
-The benchmark defaults offline and writes sanitized evidence under ignored
-`build/`. See [the safety and measurement contract](docs/MCP_INFORMATION_ACCESS.md)
-for bounds, threat coverage, capability ownership, optional live-GitHub
-measurement, and downstream consumer gates.
+The read-only Atrinik source-context MCP server, its contract and its image
+(`ghcr.io/atrinik/atrinik-mcp`) moved to
+[atrinik/mcp](https://github.com/atrinik/mcp) in December 2026. Its history
+up to the move stays in this repository. `mcp/contract/v1/fixtures/workloads.json`
+stays here only because `./atrinik provenance preflight` checks its pinned
+coordinates.
 
 ## Optional dependency and license diagnostics
 
